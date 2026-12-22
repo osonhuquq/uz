@@ -67,3 +67,37 @@ function finish(){
 $("start").addEventListener("click",start);
 $("next").addEventListener("click",()=>{if(!selected)return;if(index===questions.length-1)finish();else{index++;render();}});
 $("restart").addEventListener("click",start);
+
+
+/* HuquqTest demo account interface */
+const authModal=$("auth-modal"), authForm=$("auth-form");
+let authMode="login";
+const accountKey="huquqtest_demo_accounts_v1", activeKey="huquqtest_demo_active_v1";
+function readAccounts(){try{return JSON.parse(localStorage.getItem(accountKey)||"{}")}catch{return {}}}
+function showAuth(mode="login"){authMode=mode;authModal.hidden=false;$("auth-title").textContent=mode==="register"?"Hisob yaratish":"Xush kelibsiz";$("auth-subtitle").textContent=mode==="register"?"Username va parol tanlang.":"Davom etish uchun hisobingizga kiring.";$("auth-submit").innerHTML=mode==="register"?"Ro‘yxatdan o‘tish <span>→</span>":"Kirish <span>→</span>";$("switch-copy").textContent=mode==="register"?"Hisobingiz bormi?":"Hisobingiz yo‘qmi?";$("auth-switch").textContent=mode==="register"?"Kirish":"Ro‘yxatdan o‘tish";$("password").value="";$("auth-message").textContent="";$("password").autocomplete=mode==="register"?"new-password":"current-password";$("username").focus()}
+function setSignedIn(username){$("auth-open").hidden=true;$("profile-wrap").hidden=false;$("profile-name").textContent=username;$("profile-menu").hidden=true;localStorage.setItem(activeKey,username)}
+function signOut(){localStorage.removeItem(activeKey);$("profile-wrap").hidden=true;$("auth-open").hidden=false;$("profile-menu").hidden=true}
+async function passwordDigest(password){const bytes=new TextEncoder().encode(password);if(globalThis.crypto?.subtle){const hash=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("")}return btoa(unescape(encodeURIComponent(password)))}
+$("auth-open").addEventListener("click",()=>showAuth("login"));
+$("auth-close").addEventListener("click",()=>authModal.hidden=true);
+authModal.addEventListener("click",e=>{if(e.target===authModal)authModal.hidden=true});
+$("auth-switch").addEventListener("click",()=>showAuth(authMode==="login"?"register":"login"));
+$("profile-button").addEventListener("click",()=>{$("profile-menu").hidden=!$("profile-menu").hidden});
+$("logout").addEventListener("click",signOut);
+$("home-button").addEventListener("click",e=>{e.preventDefault();quiz.hidden=true;result.hidden=true;intro.hidden=false;window.scrollTo({top:0,behavior:"smooth"})});
+authForm.addEventListener("submit",async e=>{
+ e.preventDefault();const username=$("username").value.trim();const normalized=username.toLowerCase();const password=$("password").value;
+ const message=$("auth-message");message.textContent="";
+ if(!/^[a-zA-Z0-9_]{3,24}$/.test(username)){message.textContent="Username 3–24 belgidan iborat bo‘lsin (harf, raqam yoki _).";return}
+ if(password.length<6){message.textContent="Parol kamida 6 ta belgidan iborat bo‘lishi kerak.";return}
+ const accounts=readAccounts();const existing=accounts[normalized];
+ if(authMode==="register"){
+  if(existing){message.textContent="Bu username band";return}
+  accounts[normalized]={username,passwordHash:await passwordDigest(password)};
+  localStorage.setItem(accountKey,JSON.stringify(accounts));setSignedIn(username);authModal.hidden=true;
+ }else{
+  if(!existing||existing.passwordHash!==await passwordDigest(password)){message.textContent="Username yoki parol noto‘g‘ri.";return}
+  setSignedIn(existing.username);authModal.hidden=true;
+ }
+});
+try{const active=localStorage.getItem(activeKey);if(active&&readAccounts()[active.toLowerCase()])setSignedIn(active)}catch{}
