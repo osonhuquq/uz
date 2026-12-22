@@ -7,3 +7,20 @@
 
 /* Keep the winter artwork above the page background and behind the interface. */
 .winter-scene{z-index:0}.topbar,.shell,footer{position:relative;z-index:1}
+
+.topbar{justify-content:center}
+.bottom-nav{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(620px,100%);height:76px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(9,19,33,.96);border:1px solid #31435a;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 35px #0005;backdrop-filter:blur(18px)}
+.nav-item{border:0;background:transparent;color:#8fa1bb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 10px 'DM Sans',sans-serif;cursor:pointer;border-radius:12px}
+.nav-icon{font-size:23px;line-height:1.1}.nav-item.active{color:#a9c8ff;background:#203552}
+.shell{padding-bottom:92px}footer{padding-bottom:92px}
+.library-panel,.tests-home,.profile-page{padding:clamp(24px,5vw,42px);margin-bottom:90px}
+.section-heading{font:800 clamp(30px,5vw,42px)/1.2 Manrope,sans-serif;margin:0;letter-spacing:-1px}.section-heading em{font-style:normal;color:#8eb7ff}
+.law-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.law-card{padding:18px;border:1px solid #2b3e58;border-radius:15px;background:#101d30}.law-category{font-size:10px;color:#8eb7ff;text-transform:uppercase;letter-spacing:1px}
+.law-card h3{font:700 15px/1.4 Manrope,sans-serif;margin:9px 0}.law-card p{font-size:12px;line-height:1.65;color:#aab8cc}.law-card a{color:#9bbdff;font-size:12px;text-decoration:none}
+.test-info{display:flex;flex-wrap:wrap;gap:10px;color:#aebed4;font-size:12px;margin:24px 0}
+.profile-hero{display:flex;align-items:center;gap:16px;margin:22px 0 26px}.profile-avatar{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#263d5c;color:#b7d0ff;font-size:28px}
+.profile-hero h1{font:800 27px Manrope;margin:0}.profile-hero p,.profile-note{color:#9eafc7;font-size:13px}
+.profile-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.secondary-button{padding:13px 17px;border:1px solid #526987;border-radius:10px;background:#182941;color:#eaf0fa;font-weight:700;cursor:pointer}
+@media(max-width:560px){.law-list{grid-template-columns:1fr}.bottom-nav{height:70px}.shell{margin-top:28px;width:calc(100% - 24px)}.topbar{height:68px}}
+body{padding-bottom:74px}
