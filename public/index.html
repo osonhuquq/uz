@@ -3,48 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10233f">
-  <meta name="description" content="Huquq bilimlaringizni sinab ko‘ring — O‘zbekiston huquqi bo‘yicha interaktiv test.">
-  <title>HuquqTest — Bilimingizni sinang</title>
-  <link rel="stylesheet" href="/style.css?v=3">
+  <meta name="theme-color" content="#101d30">
+  <meta name="description" content="HuquqTest — O‘zbekiston huquqi bo‘yicha interaktiv bilim sinovi.">
+  <title>HuquqTest — Huquqiy bilim sinovi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
+  <div class="winter-scene" aria-hidden="true"><div class="snow-layer snow-back"></div><div class="snow-layer snow-front"></div></div>
   <header class="topbar">
-    <a class="brand" href="/"><span class="brand-mark">§</span><span>HuquqTest<small>Huquqni bilish — huquqni himoya qilish</small></span></a>
-    <span class="top-note">O‘quv loyihasi</span>
+    <a class="brand" href="/" aria-label="HuquqTest bosh sahifa"><span class="brand-mark">§</span><span>HUQUQTEST<small>QONUNNI BILISH — HUQUQNI ANGLASH</small></span></a>
+    <div class="account-area">
+      <button id="auth-open" class="account-button">Kirish <span> / </span> Ro‘yxatdan o‘tish</button>
+      <div id="profile-wrap" class="profile-wrap" hidden>
+        <button id="profile-button" class="profile-button"><span class="avatar">♙</span><span id="profile-name">Profil</span><span class="chevron">⌄</span></button>
+        <div id="profile-menu" class="profile-menu" hidden><div class="profile-caption">Siz tizimga kirdingiz</div><button id="logout">Chiqish</button></div>
+      </div>
+    </div>
   </header>
   <main class="shell">
     <section id="intro" class="hero panel">
-      <div class="eyebrow">O‘ZBEKISTON HUQUQI · O‘RTA DARAJA</div>
-      <h1>Huquqiy bilimingizni <em>sinab ko‘ring.</em></h1>
-      <p class="lead">Konstitutsiya, fuqarolik, mehnat, oila va boshqa huquq sohalaridan 10 ta savol. Har bir javobdan keyin qisqa izoh beriladi.</p>
+      <div class="eyebrow"><span class="eyebrow-line"></span> O‘ZBEKISTON QONUNCHILIGI · BILIM SINOVI</div>
+      <h1>Huquqiy bilim — <em>ongli kelajak</em> sari qadam.</h1>
+      <p class="lead">Konstitutsiya va huquqning asosiy yo‘nalishlari bo‘yicha bilimingizni sinang. Har bir savoldan so‘ng javobingiz izoh bilan tushuntiriladi.</p>
       <div class="stats">
-        <div><strong>10</strong><span>savol</span></div>
+        <div><strong>10</strong><span>tanlangan savol</span></div>
         <div><strong>4</strong><span>javob varianti</span></div>
-        <div><strong>O‘rta</strong><span>qiyinlik</span></div>
+        <div><strong>01</strong><span>bilim sinovi</span></div>
       </div>
-      <button id="start" class="primary">Testni boshlash <span>→</span></button>
-      <p class="fine-print">Test o‘quv maqsadida tuzilgan. Huquqiy vaziyatlarda qonunlarning amaldagi tahririni tekshiring.</p>
+      <button id="start" class="primary">Sinovni boshlash <span>→</span></button>
+      <p class="fine-print">O‘quv maqsadidagi loyiha. Aniq huquqiy masalalarda qonunlarning amaldagi rasmiy tahririga murojaat qiling.</p>
     </section>
     <section id="quiz" class="panel quiz-panel" hidden>
       <div class="quiz-meta"><span id="category">HUQUQ ASOSLARI</span><span id="counter">1 / 10</span></div>
       <div class="progress"><span id="progress"></span></div>
-      <h2 id="question"></h2>
-      <div id="answers" class="answers"></div>
+      <h2 id="question"></h2><div id="answers" class="answers"></div>
       <div id="feedback" class="feedback" hidden></div>
       <div class="quiz-footer"><span id="hint">Bitta javobni tanlang</span><button id="next" class="primary" disabled>Keyingi savol <span>→</span></button></div>
     </section>
     <section id="result" class="panel result-panel" hidden>
-      <div class="result-icon">✓</div>
-      <div class="eyebrow">TEST YAKUNLANDI</div>
+      <div class="result-icon">§</div><div class="eyebrow">SINOV YAKUNLANDI</div>
       <h1 id="result-title">Natijangiz</h1>
       <div class="score"><strong id="score">0/10</strong><span>to‘g‘ri javob</span></div>
-      <p id="result-copy" class="lead"></p>
-      <div id="review" class="review"></div>
+      <p id="result-copy" class="lead"></p><div id="review" class="review"></div>
       <button id="restart" class="primary">Qayta ishlash <span>↻</span></button>
     </section>
   </main>
-  <footer>HuquqTest · Mustaqil ta’lim uchun yaratilgan loyiha</footer>
-  <script type="module" src="/app.js?v=3"></script>
+  <a class="home-button" href="/" id="home-button" aria-label="Bosh sahifa" title="Bosh sahifa"><span>⌂</span></a>
+  <footer>HUQUQTEST <span>·</span> MUSTAQIL TA’LIM LOYIHASI</footer>
+  <div id="auth-modal" class="modal-backdrop" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button id="auth-close" class="modal-close" aria-label="Yopish">×</button>
+      <div class="modal-emblem">§</div><div class="eyebrow">HUQUQTEST SHAXSIY KABINETI</div>
+      <h2 id="auth-title">Xush kelibsiz</h2><p id="auth-subtitle" class="auth-subtitle">Davom etish uchun hisobingizga kiring.</p>
+      <form id="auth-form">
+        <label for="username">Username</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" required placeholder="Masalan: huquqchi_01">
+        <label for="password">Parol</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Kamida 6 ta belgi">
+        <p id="auth-message" class="auth-message" role="status"></p>
+        <button id="auth-submit" class="primary auth-submit" type="submit">Kirish <span>→</span></button>
+      </form>
+      <p class="auth-switch"><span id="switch-copy">Hisobingiz yo‘qmi?</span> <button id="auth-switch" type="button">Ro‘yxatdan o‘tish</button></p>
+      <p class="demo-note">Sinov rejimi: hisob ma’lumotlari faqat ushbu brauzerda saqlanadi.</p>
+    </section>
+  </div>
+  <script type="module" src="/app.js?v=4"></script>
 </body>
 </html>
