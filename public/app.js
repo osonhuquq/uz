@@ -1,3 +1,4 @@
+import { laws } from "./laws.js";
 const questions = [
   {category:"Konstitutsiyaviy huquq",q:"O‘zbekiston Respublikasida Konstitutsiya qanday yuridik maqomga ega?",a:["Oddiy qonun bilan teng","Oliy yuridik kuchga ega va to‘g‘ridan-to‘g‘ri amal qiladi","Faqat davlat organlari uchun tavsiyaviy hujjat","Faqat sud qarori bilan qo‘llanadi"],correct:1,why:"Konstitutsiya mamlakatning asosiy qonuni bo‘lib, oliy yuridik kuchga ega. Boshqa normativ-huquqiy hujjatlar unga zid bo‘lishi mumkin emas."},
   {category:"Huquq nazariyasi",q:"Huquqiy norma odatda qaysi xususiyat bilan ajralib turadi?",a:["Faqat og‘zaki tavsiya bo‘lishi bilan","Faqat bitta shaxsga tegishli bo‘lishi bilan","Umummajburiy xulq-atvor qoidasini belgilashi bilan","Faqat odatga asoslanishi bilan"],correct:2,why:"Huquqiy norma — davlat tomonidan belgilangan yoki e’tirof etilgan, umummajburiy xulq-atvor qoidasidir."},
@@ -12,8 +13,18 @@ const questions = [
 ];
 const $ = id => document.getElementById(id);
 let index = 0, score = 0, selected = false, results = [];
-const intro=$("intro"), quiz=$("quiz"), result=$("result");
-function start(){index=0;score=0;results=[];intro.hidden=true;result.hidden=true;quiz.hidden=false;render();}
+const intro=$("intro"), quiz=$("quiz"), result=$("result"), library=$("library"), testsHome=$("tests-home"), profilePage=$("profile-page");
+const tabViews={home:intro,library,tests:testsHome,profile:profilePage};
+function showTab(tab){[intro,library,testsHome,profilePage,quiz,result].forEach(v=>v.hidden=true);tabViews[tab].hidden=false;document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="profile")renderProfile();window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function renderLibrary(){const list=$("law-list");list.replaceChildren();laws.forEach(law=>{const card=document.createElement("article");card.className="law-card";const cat=document.createElement("span");cat.className="law-category";cat.textContent=law.category;const title=document.createElement("h3");title.textContent=law.title;const summary=document.createElement("p");summary.textContent=law.summary;const link=document.createElement("a");link.href=law.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="LexUZ’da o‘qish ↗";card.append(cat,title,summary,link);list.append(card);});}
+renderLibrary();
+function renderProfile(){const active=localStorage.getItem(activeKey);const signed=!!active&&!!readAccounts()[active.toLowerCase()];$("profile-heading").textContent=signed?active:"Profil";$("profile-status").textContent=signed?"Hisobingizga muvaffaqiyatli kirgansiz.":"Shaxsiy kabinetingizga kirish yoki yangi hisob yaratish.";$("profile-guest").hidden=signed;$("profile-user").hidden=!signed;}
+$("tests-start").addEventListener("click",start);
+$("profile-login").addEventListener("click",()=>showAuth("login"));
+$("profile-register").addEventListener("click",()=>showAuth("register"));
+$("profile-logout").addEventListener("click",()=>{signOut();renderProfile();});
+function start(){index=0;score=0;results=[];[intro,library,testsHome,profilePage,result].forEach(v=>v.hidden=true);quiz.hidden=false;document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.tab==="tests"));render();window.scrollTo({top:0,behavior:"smooth"});}
 function render(){
  const item=questions[index];selected=false;
  $("category").textContent=item.category.toLocaleUpperCase("uz");
@@ -75,16 +86,12 @@ let authMode="login";
 const accountKey="huquqtest_demo_accounts_v1", activeKey="huquqtest_demo_active_v1";
 function readAccounts(){try{return JSON.parse(localStorage.getItem(accountKey)||"{}")}catch{return {}}}
 function showAuth(mode="login"){authMode=mode;authModal.hidden=false;$("auth-title").textContent=mode==="register"?"Hisob yaratish":"Xush kelibsiz";$("auth-subtitle").textContent=mode==="register"?"Username va parol tanlang.":"Davom etish uchun hisobingizga kiring.";$("auth-submit").innerHTML=mode==="register"?"Ro‘yxatdan o‘tish <span>→</span>":"Kirish <span>→</span>";$("switch-copy").textContent=mode==="register"?"Hisobingiz bormi?":"Hisobingiz yo‘qmi?";$("auth-switch").textContent=mode==="register"?"Kirish":"Ro‘yxatdan o‘tish";$("password").value="";$("auth-message").textContent="";$("password").autocomplete=mode==="register"?"new-password":"current-password";$("username").focus()}
-function setSignedIn(username){$("auth-open").hidden=true;$("profile-wrap").hidden=false;$("profile-name").textContent=username;$("profile-menu").hidden=true;localStorage.setItem(activeKey,username)}
-function signOut(){localStorage.removeItem(activeKey);$("profile-wrap").hidden=true;$("auth-open").hidden=false;$("profile-menu").hidden=true}
+function setSignedIn(username){localStorage.setItem(activeKey,username);renderProfile();}
+function signOut(){localStorage.removeItem(activeKey);renderProfile();}
 async function passwordDigest(password){const bytes=new TextEncoder().encode(password);if(globalThis.crypto?.subtle){const hash=await crypto.subtle.digest("SHA-256",bytes);return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("")}return btoa(unescape(encodeURIComponent(password)))}
-$("auth-open").addEventListener("click",()=>showAuth("login"));
 $("auth-close").addEventListener("click",()=>authModal.hidden=true);
 authModal.addEventListener("click",e=>{if(e.target===authModal)authModal.hidden=true});
 $("auth-switch").addEventListener("click",()=>showAuth(authMode==="login"?"register":"login"));
-$("profile-button").addEventListener("click",()=>{$("profile-menu").hidden=!$("profile-menu").hidden});
-$("logout").addEventListener("click",signOut);
-$("home-button").addEventListener("click",e=>{e.preventDefault();quiz.hidden=true;result.hidden=true;intro.hidden=false;window.scrollTo({top:0,behavior:"smooth"})});
 authForm.addEventListener("submit",async e=>{
  e.preventDefault();const username=$("username").value.trim();const normalized=username.toLowerCase();const password=$("password").value;
  const message=$("auth-message");message.textContent="";
