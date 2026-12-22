@@ -14,13 +14,6 @@
   <div class="winter-scene" aria-hidden="true"><div class="snow-layer snow-back"></div><div class="snow-layer snow-front"></div></div>
   <header class="topbar">
     <a class="brand" href="/" aria-label="HuquqTest bosh sahifa"><span class="brand-mark">§</span><span>HUQUQTEST<small>QONUNNI BILISH — HUQUQNI ANGLASH</small></span></a>
-    <div class="account-area">
-      <button id="auth-open" class="account-button">Kirish <span> / </span> Ro‘yxatdan o‘tish</button>
-      <div id="profile-wrap" class="profile-wrap" hidden>
-        <button id="profile-button" class="profile-button"><span class="avatar">♙</span><span id="profile-name">Profil</span><span class="chevron">⌄</span></button>
-        <div id="profile-menu" class="profile-menu" hidden><div class="profile-caption">Siz tizimga kirdingiz</div><button id="logout">Chiqish</button></div>
-      </div>
-    </div>
   </header>
   <main class="shell">
     <section id="intro" class="hero panel">
@@ -35,6 +28,9 @@
       <button id="start" class="primary">Sinovni boshlash <span>→</span></button>
       <p class="fine-print">O‘quv maqsadidagi loyiha. Aniq huquqiy masalalarda qonunlarning amaldagi rasmiy tahririga murojaat qiling.</p>
     </section>
+    <section id="library" class="panel library-panel" hidden><div class="eyebrow">HUQUQIY MANBALAR</div><h1 class="section-heading">Huquqiy <em>kitoblar</em></h1><p class="lead">O‘zbekiston qonunlari va kodekslari haqida qisqacha ma’lumotlar. To‘liq matnni LexUZ orqali o‘qing.</p><div id="law-list" class="law-list"></div></section>
+    <section id="tests-home" class="panel tests-home" hidden><div class="eyebrow">BILIMINGIZNI SINANG</div><h1 class="section-heading">Huquqiy <em>testlar</em></h1><p class="lead">Huquq asoslari bo‘yicha 10 ta savolga javob bering. Har bir javobdan keyin izoh ko‘rsatiladi.</p><div class="test-info"><strong>10 ta savol</strong><span>·</span><strong>4 ta variant</strong><span>·</span><strong>Natija va izohlar</strong></div><button id="tests-start" class="primary">Testni boshlash <span>→</span></button></section>
+    <section id="profile-page" class="panel profile-page" hidden><div class="eyebrow">SHAXSIY KABINET</div><div class="profile-hero"><div class="profile-avatar">♙</div><div><h1 id="profile-heading">Profil</h1><p id="profile-status">Hisobingizga kiring yoki ro‘yxatdan o‘ting.</p></div></div><div id="profile-guest" class="profile-actions"><button id="profile-login" class="primary">Kirish <span>→</span></button><button id="profile-register" class="secondary-button">Ro‘yxatdan o‘tish</button></div><div id="profile-user" class="profile-actions" hidden><p class="profile-note">Siz HuquqTest hisobiga kirdingiz.</p><button id="profile-logout" class="secondary-button">Hisobdan chiqish</button></div></section>
     <section id="quiz" class="panel quiz-panel" hidden>
       <div class="quiz-meta"><span id="category">HUQUQ ASOSLARI</span><span id="counter">1 / 10</span></div>
       <div class="progress"><span id="progress"></span></div>
@@ -50,7 +46,7 @@
       <button id="restart" class="primary">Qayta ishlash <span>↻</span></button>
     </section>
   </main>
-  <a class="home-button" href="/" id="home-button" aria-label="Bosh sahifa" title="Bosh sahifa"><span>⌂</span></a>
+  <nav class="bottom-nav" aria-label="Asosiy menyu"><button class="nav-item active" data-tab="home"><span class="nav-icon">⌂</span><span>Home</span></button><button class="nav-item" data-tab="library"><span class="nav-icon">▤</span><span>Kitoblar</span></button><button class="nav-item" data-tab="tests"><span class="nav-icon">☷</span><span>Testlar</span></button><button class="nav-item" data-tab="profile"><span class="nav-icon">♙</span><span>Profil</span></button></nav>
   <footer>HUQUQTEST <span>·</span> MUSTAQIL TA’LIM LOYIHASI</footer>
   <div id="auth-modal" class="modal-backdrop" hidden>
     <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -67,6 +63,6 @@
       <p class="demo-note">Sinov rejimi: hisob ma’lumotlari faqat ushbu brauzerda saqlanadi.</p>
     </section>
   </div>
-  <script type="module" src="/app.js?v=4"></script>
+  <script type="module" src="/app.js?v=5"></script>
 </body>
 </html>
