@@ -1,1 +1,50 @@
-<!doctype html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><meta name="description" content="DOST HUQUQ — O‘zbekiston qonunchiligini sodda tushuntiruvchi ma’lumotnoma."><title>DOST HUQUQ</title><link rel="stylesheet" href="/style.css?v=2"></head><body><div class="app"><aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">⚖</span><span>DOST HUQUQ<small>Qonunni oson tushun</small></span></a><button id="new-chat" class="new-chat">＋ Yangi suhbat</button><div class="side-label">MA’LUMOT</div><p class="side-action">40 ta asosiy huquqiy hujjat</p><a class="side-action" href="https://lex.uz" target="_blank" rel="noopener noreferrer">LexUZ rasmiy bazasi ↗</a><button id="clear-chat" class="side-action">⌫ Suhbatni tozalash</button><div class="sidebar-bottom">O‘quv ma’lumoti. Aniq huquqiy masalada amaldagi qonun matnini tekshiring.</div></aside><main class="main"><header class="topbar"><button id="menu" aria-label="Menyu">☰</button><span class="status-dot"></span><span>DOST HUQUQ<small>Huquqiy ma’lumotnoma</small></span><span class="top-spacer"></span><a class="secure" href="https://lex.uz" target="_blank" rel="noopener noreferrer">LexUZ ↗</a></header><section id="messages" class="messages"></section><div class="composer-wrap"><form id="chat-form" class="composer"><textarea id="prompt" rows="1" placeholder="Masalan: Mehnat kodeksida ta’til qanday beriladi?" maxlength="1500"></textarea><button id="send" type="submit" aria-label="Yuborish">↑</button></form><p class="disclaimer">DOST HUQUQ — o‘quv ma’lumotnomasi, advokat yoki rasmiy huquqiy maslahat o‘rnini bosmaydi.</p></div></main></div><script type="module" src="/app.js?v=2"></script></body></html>
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="Huquq bilimlaringizni sinab ko‘ring — O‘zbekiston huquqi bo‘yicha interaktiv test.">
+  <title>HuquqTest — Bilimingizni sinang</title>
+  <link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">§</span><span>HuquqTest<small>Huquqni bilish — huquqni himoya qilish</small></span></a>
+    <span class="top-note">O‘quv loyihasi</span>
+  </header>
+  <main class="shell">
+    <section id="intro" class="hero panel">
+      <div class="eyebrow">O‘ZBEKISTON HUQUQI · O‘RTA DARAJA</div>
+      <h1>Huquqiy bilimingizni <em>sinab ko‘ring.</em></h1>
+      <p class="lead">Konstitutsiya, fuqarolik, mehnat, oila va boshqa huquq sohalaridan 10 ta savol. Har bir javobdan keyin qisqa izoh beriladi.</p>
+      <div class="stats">
+        <div><strong>10</strong><span>savol</span></div>
+        <div><strong>4</strong><span>javob varianti</span></div>
+        <div><strong>O‘rta</strong><span>qiyinlik</span></div>
+      </div>
+      <button id="start" class="primary">Testni boshlash <span>→</span></button>
+      <p class="fine-print">Test o‘quv maqsadida tuzilgan. Huquqiy vaziyatlarda qonunlarning amaldagi tahririni tekshiring.</p>
+    </section>
+    <section id="quiz" class="panel quiz-panel" hidden>
+      <div class="quiz-meta"><span id="category">HUQUQ ASOSLARI</span><span id="counter">1 / 10</span></div>
+      <div class="progress"><span id="progress"></span></div>
+      <h2 id="question"></h2>
+      <div id="answers" class="answers"></div>
+      <div id="feedback" class="feedback" hidden></div>
+      <div class="quiz-footer"><span id="hint">Bitta javobni tanlang</span><button id="next" class="primary" disabled>Keyingi savol <span>→</span></button></div>
+    </section>
+    <section id="result" class="panel result-panel" hidden>
+      <div class="result-icon">✓</div>
+      <div class="eyebrow">TEST YAKUNLANDI</div>
+      <h1 id="result-title">Natijangiz</h1>
+      <div class="score"><strong id="score">0/10</strong><span>to‘g‘ri javob</span></div>
+      <p id="result-copy" class="lead"></p>
+      <div id="review" class="review"></div>
+      <button id="restart" class="primary">Qayta ishlash <span>↻</span></button>
+    </section>
+  </main>
+  <footer>HuquqTest · Mustaqil ta’lim uchun yaratilgan loyiha</footer>
+  <script type="module" src="/app.js?v=3"></script>
+</body>
+</html>
